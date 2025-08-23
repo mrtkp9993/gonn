@@ -3,8 +3,8 @@ package main
 import (
 	"fmt"
 
-	"muratkoptur.com/gonn/v2/ad"
-	"muratkoptur.com/gonn/v2/nn"
+	"github.com/mrtkp9993/gonn/v2/ad"
+	"github.com/mrtkp9993/gonn/v2/nn"
 )
 
 func main() {

@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/mrtkp9993/gonn/v2/ad"
 	"github.com/stretchr/testify/assert"
-	"muratkoptur.com/gonn/v2/ad"
 )
 
 var tol = 1e-5
