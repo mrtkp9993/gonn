@@ -5,7 +5,7 @@ import (
 	"math"
 	"math/rand"
 
-	"github.com/mrtkp9993/gonn/v2/ad"
+	"github.com/mrtkp9993/gonn/ad"
 )
 
 var identifier int64 = 1

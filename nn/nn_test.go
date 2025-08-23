@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/mrtkp9993/gonn/v2/ad"
+	"github.com/mrtkp9993/gonn/ad"
 	"github.com/stretchr/testify/assert"
 )
 
