@@ -1,31 +1,120 @@
-# GoNN
+# GoNN - Neural Network Implementation in Go
 
 Basic automatic differentation & neural nets implementation in Go.
 
-NEURAL NETS NOT IMPLEMENTED YET
+
+## Project Structure
+
+```
+gonn/
+├── ad/           # Automatic differentiation system
+├── nn/           # Neural network implementation
+├── examples/     # Standalone example programs
+│   ├── xor/      # XOR problem example
+│   ├── linear_regression/  # Linear regression example
+├── go.mod        # Go module dependencies
+└── README.md     # This file
+```
+
+## Quick Start
+
+### Running Examples
+
+Each example is available as a standalone program in the `examples/` folder:
+
+```bash
+# XOR Problem
+go run examples/xor/main.go
+
+# Linear Regression
+go run examples/linear_regression/main.go
+```
+
+**Available Examples:**
+- **XOR Problem**: Training a network to solve the XOR logic gate
+- **Linear Regression**: Learning a simple linear function (y = 2x + 1)
+
 
 ## Usage
 
-Look for the tests for usage examples.
+### Creating a Neural Network
 
-## TODO
+```go
+import "muratkoptur.com/gonn/v2/nn"
 
-- [ ] Implement neural nets
+// Create a network: 2 inputs -> 4 hidden -> 1 output
+layerSizes := []int{2, 4, 1}
+activations := []string{"tanh", "sigmoid"}
+network := nn.NewNeuralNetwork(layerSizes, activations)
+```
 
-## Contributing
+### Training a Network
 
-If you want to implement neural nets, feel free to open a PR.
+```go
+import "muratkoptur.com/gonn/v2/ad"
 
-## Contact
+// Create loss function and trainer
+mse := &nn.MeanSquaredError{}
+trainer := nn.NewTrainer(network, mse, 0.1)
 
-Website: [https://muratkoptur.com/](https://muratkoptur.com/)
+// Prepare training data
+trainingData := [][][]*ad.Variable{
+    {
+        nn.CreateInputs([]float64{0, 0}),
+        nn.CreateTargets([]float64{0}),
+    },
+    {
+        nn.CreateInputs([]float64{0, 1}),
+        nn.CreateTargets([]float64{1}),
+    },
+    // ... more training samples
+}
 
-Email: [mailto:muratkoptur@yandex.com](mailto:muratkoptur@yandex.com)
+// Train the network
+losses := trainer.Train(trainingData, 1000)
+```
 
-LinkedIn: [https://www.linkedin.com/in/muratkoptur/](https://www.linkedin.com/in/muratkoptur/)
+### Making Predictions
 
-## My Paid Roboadvisor Apps
+```go
+// Create input variables
+inputs := nn.CreateInputs([]float64{0.5, 0.7})
 
-- [tradeslyFX Forex AI Roboadvisor](https://play.google.com/store/apps/details?id=com.tradesly.tradeslyfx)
-- [tradeslyPro Cryptocurrency AI Roboadvisor](https://play.google.com/store/apps/details?id=com.tradesly.tradeslypro)
-- [tradeslyNX BIST](https://play.google.com/store/apps/details?id=com.tradesly.tradeslynxbist)
+// Forward pass
+predictions := network.Forward(inputs)
+
+// Get prediction value
+output := predictions[0].GetData()
+```
+
+### Inspecting Network Architecture
+
+```go
+// Print detailed information about all layers
+network.PrintLayers()
+
+// Get specific information
+layers := network.GetLayers()
+totalParams := len(network.GetAllParameters())
+```
+
+
+## Testing
+
+Run all tests:
+
+```bash
+go test ./...
+```
+
+Run specific package tests:
+
+```bash
+go test ./ad/...    # Test automatic differentiation
+go test ./nn/...    # Test neural networks
+```
+
+
+## License
+
+This project is licensed under the terms specified in the LICENSE file.
