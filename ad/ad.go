@@ -273,7 +273,7 @@ func (v *Variable) Erfc() *Variable {
 func (v *Variable) ErfInv() *Variable {
 	out := NewVariable(math.Erfinv(v.f), []*Variable{v}, "erfinv")
 	out.backwardfn = func() {
-		v.d += (2 / math.Sqrt(math.Pi)) * math.Exp(math.Pow(math.Erfinv(v.f), 2)) * out.d
+		v.d += (math.Sqrt(math.Pi) / 2) * math.Exp(math.Pow(math.Erfinv(v.f), 2)) * out.d
 	}
 	return out
 }
@@ -281,7 +281,7 @@ func (v *Variable) ErfInv() *Variable {
 func (v *Variable) ErfcInv() *Variable {
 	out := NewVariable(math.Erfcinv(v.f), []*Variable{v}, "erfcinv")
 	out.backwardfn = func() {
-		v.d += (-2 / math.Sqrt(math.Pi)) * math.Exp(math.Pow(math.Erfcinv(v.f), 2)) * out.d
+		v.d += (-math.Sqrt(math.Pi) / 2) * math.Exp(math.Pow(math.Erfcinv(v.f), 2)) * out.d
 	}
 	return out
 }
